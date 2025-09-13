@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Loan EMI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      width: 350px;
+      background: white;
+      border: 2px solid blue;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0px 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .calculator h2 {
+      text-align: center;
+      color: blue;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    input {
+      width: 95%;
+      padding: 8px;
+      margin: 8px 0 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .result {
+      background: blue;
+      color: white;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Loan EMI Calculator</h2>
+
+    <label>Loan Amount (Rs.):</label>
+    <input type="number" id="loan" placeholder="Enter loan amount">
+
+    <label>Annual Interest Rate (%):</label>
+    <input type="number" id="rate" placeholder="Enter annual rate">
+
+    <label>Tenure (Years):</label>
+    <input type="number" id="years" placeholder="Enter tenure">
+
+    <button onclick="calculateEMI()" style="width:100%; padding:10px; background:blue; color:white; border:none; border-radius:5px; cursor:pointer;">Calculate</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function calculateEMI() {
+      let P = parseFloat(document.getElementById("loan").value);
+      let annualRate = parseFloat(document.getElementById("rate").value);
+      let years = parseFloat(document.getElementById("years").value);
+
+      if (!P || !annualRate || !years) {
+        alert("Please enter all values!");
+        return;
+      }
+
+      // Monthly interest rate
+      let R = annualRate / 12 / 100;
+      // Number of months
+      let N = years * 12;
+
+      // EMI formula
+      let EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      EMI = Math.round(EMI);
+
+      let totalRepayment = EMI * N;
+      let totalInterest = totalRepayment - P;
+
+      // Show results
+      document.getElementById("output").innerHTML = `
+        <div class="result">Loan Amount: ₹${P.toLocaleString()}</div>
+        <div class="result">Total Interest: ₹${totalInterest.toLocaleString()}</div>
+        <div class="result">EMI: ₹${EMI.toLocaleString()}</div>
+        <div class="result">Total Repayment: ₹${totalRepayment.toLocaleString()}</div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
